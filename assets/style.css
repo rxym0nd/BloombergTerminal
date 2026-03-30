@@ -1,0 +1,333 @@
+/* ===================================================================
+   Bloomberg Terminal Clone — Ochugi Holdings
+   assets/style.css
+=================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+/* ── Reset & Root ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #050a0f;
+  --panel:   #080d14;
+  --deep:    #030608;
+  --border:  #162032;
+  --stripe:  #0a1018;
+  --accent:  #ff6600;
+  --text:    #c8d6e5;
+  --dim:     #4a5a6a;
+  --green:   #00c87a;
+  --red:     #ff3b47;
+  --blue:    #4da6ff;
+  --yellow:  #ffd700;
+  --purple:  #c084fc;
+  --font:    'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+
+/* ── Scrollbars ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--dim); }
+
+
+/* ── Top Bar ────────────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  height: 42px;
+  background: var(--deep);
+  border-bottom: 2px solid var(--accent);
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.logo { display: flex; align-items: baseline; gap: 0; }
+.logo-bar  { color: var(--accent); font-size: 20px; margin-right: 6px; line-height: 1; }
+.logo-name { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 2.5px; }
+.logo-sub  { color: var(--dim);    font-size: 10px; letter-spacing: 1.5px; }
+
+.search-wrap {
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0a1520;
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  height: 28px;
+  transition: border-color .2s;
+}
+.search-wrap:focus-within { border-color: var(--accent); }
+.search-icon { color: var(--dim); font-size: 15px; }
+.search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 11px;
+  width: 100%;
+}
+.search-input::placeholder { color: var(--dim); }
+
+.status-bar { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.dot-live {
+  color: var(--green);
+  font-size: 9px;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.2} }
+.status-text { color: var(--green); font-size: 10px; letter-spacing: 1.5px; }
+
+
+/* ── Body layout ────────────────────────────────────────────────── */
+.body-row {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* ── Left Panel (Watchlist) ─────────────────────────────────────── */
+.left-panel {
+  width: 195px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-label {
+  padding: 5px 10px;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.panel-label-mid { margin-top: 2px; }
+
+.watchlist { overflow-y: auto; flex: 1; }
+
+.wl-section {
+  padding: 4px 10px 3px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  font-weight: 600;
+  background: #04080d;
+  border-top: 1px solid #0d1520;
+  border-bottom: 1px solid #0d1520;
+}
+
+.wl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #0a1018;
+  transition: background .12s;
+}
+.wl-row:hover  { background: #0d1a2a; }
+.wl-row:active { background: #162032; }
+
+.wl-name  { color: var(--text); font-size: 11px; }
+.wl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.wl-price { color: var(--text); font-size: 11px; font-variant-numeric: tabular-nums; }
+.wl-chg-pos { color: var(--green);  font-size: 10px; }
+.wl-chg-neg { color: var(--red);    font-size: 10px; }
+.wl-chg-neu { color: var(--dim);    font-size: 10px; }
+
+
+/* ── Center Panel (Chart) ───────────────────────────────────────── */
+.center-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+
+.chart-header {
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px 6px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chart-title-row { display: flex; align-items: baseline; gap: 6px; }
+.chart-symbol   { font-size: 20px; font-weight: 700; color: var(--text); }
+.chart-sep      { color: var(--dim); }
+.chart-category {
+  font-size: 9px; letter-spacing: 2px;
+  color: var(--dim); font-weight: 600;
+  background: #0d1520;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+}
+
+.chart-price-row  { display: flex; align-items: baseline; gap: 12px; }
+.chart-price      { font-size: 24px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.chart-change-pos { font-size: 13px; color: var(--green); }
+.chart-change-neg { font-size: 13px; color: var(--red);   }
+.chart-change-neu { font-size: 13px; color: var(--dim);   }
+
+
+/* ── Timeframe Row ──────────────────────────────────────────────── */
+.tf-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 12px;
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tf-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  padding: 2px 12px;
+  font-family: var(--font);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.tf-btn:hover      { color: var(--text); border-color: var(--dim); }
+.tf-active         {
+  background: var(--accent) !important;
+  color: #0a0a0a !important;
+  border-color: var(--accent) !important;
+  font-weight: 700;
+}
+
+
+/* ── Indicator Row ──────────────────────────────────────────────── */
+.ind-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ind-label {
+  color: var(--dim);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.ind-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  padding: 2px 9px;
+  font-family: var(--font);
+  font-size: 10px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.ind-btn:hover { color: var(--text); border-color: var(--dim); }
+.ind-on {
+  background: rgba(77,166,255,0.08) !important;
+  color: var(--blue) !important;
+  border-color: var(--blue) !important;
+}
+
+
+/* ── Chart ──────────────────────────────────────────────────────── */
+.price-chart {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Force Plotly chart to fill container */
+.price-chart > div,
+.price-chart .js-plotly-plot,
+.price-chart .plotly,
+.price-chart .plot-container {
+  height: 100% !important;
+}
+
+
+/* ── Right Panel ────────────────────────────────────────────────── */
+.right-panel {
+  width: 175px;
+  flex-shrink: 0;
+  background: var(--panel);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-panel, .perf-panel, .signals-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px;
+  border-bottom: 1px solid #0a1018;
+}
+.stat-row:nth-child(even) { background: var(--stripe); }
+
+.stat-label { color: var(--dim);  font-size: 10px; }
+.stat-value { color: var(--text); font-size: 10px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  padding: 0 14px;
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.footer-text  { color: var(--dim);    font-size: 9px; letter-spacing: 1px; }
+.footer-right { color: var(--accent); font-size: 9px; letter-spacing: 1px; }
+
+
+/* ── Plotly overrides ───────────────────────────────────────────── */
+.modebar { background: transparent !important; }
+.modebar-btn svg { fill: var(--dim) !important; }
+.modebar-btn:hover svg { fill: var(--text) !important; }
