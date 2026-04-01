@@ -14,7 +14,7 @@ try:
     from data_fetcher import (
         get_quote, get_category, fmt_price,
         FOREX_PAIRS, CRYPTO, COMMODITIES,
-        TICKER_NAMES, ALL_TICKERS,
+        TICKER_NAMES,
     )
 except ImportError:
     print("Error: run from the bloomberg/ directory.")

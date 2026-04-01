@@ -9,7 +9,7 @@ import pandas as pd
 from datetime import timedelta
 
 from data_fetcher import (
-    get_ohlcv, get_quote, get_category,
+    get_ohlcv, get_quote, get_category, fmt_price,
     FOREX_PAIRS, CRYPTO, COMMODITIES,
     ALL_TICKERS, TICKER_NAMES, TIMEFRAMES,
 )
@@ -41,13 +41,6 @@ app = dash.Dash(
     update_title=None,
 )
 server = app.server  # for deployment
-
-
-# ─── Helpers ──────────────────────────────────────────────────────────────────
-def fmt_price(value: float, cat: str) -> str:
-    if value is None:
-        return "—"
-    return f"{value:,.5f}" if cat == "FOREX" else f"{value:,.2f}"
 
 
 def wl_entry(name: str, ticker: str) -> html.Div:
@@ -195,14 +188,16 @@ app.layout = html.Div(
                             className="ind-row",
                         ),
 
-                        # Chart
+                        # Chart — explicit height is required for Plotly to render inside flex
                         dcc.Graph(
                             id="price-chart",
                             className="price-chart",
+                            style={"height": "calc(100vh - 190px)", "minHeight": "400px"},
                             config={
                                 "displayModeBar": True,
                                 "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"],
                                 "displaylogo": False,
+                                "responsive": True,
                                 "toImageButtonOptions": {"format": "png", "width": 1600, "height": 900},
                             },
                         ),

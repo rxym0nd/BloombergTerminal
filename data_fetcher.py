@@ -99,6 +99,16 @@ def get_quote(ticker: str) -> Dict[str, Any]:
         return {}
 
 
+def fmt_price(value, cat: str) -> str:
+    """Format price to correct decimal places based on asset category."""
+    if value is None:
+        return "—"
+    try:
+        return f"{float(value):,.5f}" if cat == "FOREX" else f"{float(value):,.2f}"
+    except Exception:
+        return "—"
+
+
 def get_category(ticker: str) -> str:
     if ticker in FOREX_PAIRS.values():      return "FOREX"
     if ticker in CRYPTO.values():           return "CRYPTO"

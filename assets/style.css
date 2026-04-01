@@ -270,17 +270,17 @@ body {
 
 /* ── Chart ──────────────────────────────────────────────────────── */
 .price-chart {
-  flex: 1;
-  min-height: 0;
   width: 100%;
+  display: block;
 }
 
-/* Force Plotly chart to fill container */
-.price-chart > div,
+/* Plotly inner containers inherit the explicit height set on dcc.Graph via style prop */
 .price-chart .js-plotly-plot,
 .price-chart .plotly,
-.price-chart .plot-container {
+.price-chart .plot-container,
+.price-chart .svg-container {
   height: 100% !important;
+  width: 100% !important;
 }
 
 
